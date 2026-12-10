@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
 import { TextField } from "@mui/material";
+import { LocalizationProvider, TimePicker } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { ruRU } from "@mui/x-date-pickers/locales";
+import dayjs from "dayjs";
+import "dayjs/locale/ru";
 import { api } from "@api/axios";
 
 interface BackupSchedule {
@@ -23,6 +28,42 @@ function downloadBlob(data: Blob, filename: string) {
 
 function formatDate(value: string | null) {
 	return value ? new Date(value).toLocaleString("ru-RU") : "—";
+}
+
+function ServerTimePicker({
+	value,
+	disabled,
+	onChange,
+}: {
+	value: string;
+	disabled: boolean;
+	onChange: (value: string) => void;
+}) {
+	return (
+		<LocalizationProvider
+			dateAdapter={AdapterDayjs}
+			adapterLocale="ru"
+			localeText={ruRU.components.MuiLocalizationProvider.defaultProps.localeText}
+		>
+			<TimePicker
+				label="Время сервера"
+				disableOpenPicker
+				ampm={false}
+				format="HH:mm"
+				timeSteps={{ minutes: 1 }}
+				value={value ? dayjs(`2000-01-01T${value}`) : null}
+				disabled={disabled}
+				onChange={(time) => onChange(time ? time.format("HH:mm") : "")}
+				sx={{
+					display: "flex",
+					marginTop: "10px",
+					width: 250,
+					"& .MuiOutlinedInput-root": { width: "100%" },
+				}}
+				slotProps={{ textField: { size: "small", InputLabelProps: { shrink: true } } }}
+			/>
+		</LocalizationProvider>
+	);
 }
 
 export const BackupSettings = () => {
@@ -244,21 +285,11 @@ export const BackupSettings = () => {
 									onChange={() => setSchedule({ ...schedule, mode: "daily" })}
 								/>{" "}
 								Ежедневно в указанное время
-								<TextField
-									label="Время сервера"
-									type="time"
-									size="small"
+								<ServerTimePicker
 									value={schedule.daily_time}
 									disabled={schedule.mode !== "daily"}
-									sx={{
-										display: "flex",
-										marginTop: "10px",
-										width: 250,
-										"& .MuiOutlinedInput-root": { width: "100%" },
-									}}
-									slotProps={{ inputLabel: { shrink: true } }}
-									onChange={(event) =>
-										setSchedule({ ...schedule, daily_time: event.target.value })
+									onChange={(value) =>
+										setSchedule({ ...schedule, daily_time: value })
 									}
 								/>
 							</label>
@@ -421,23 +452,13 @@ export const BackupSettings = () => {
 									}
 								/>{" "}
 								Ежедневно в указанное время
-								<TextField
-									label="Время сервера"
-									type="time"
-									size="small"
+								<ServerTimePicker
 									value={recordingSchedule.daily_time}
 									disabled={recordingSchedule.mode !== "daily"}
-									sx={{
-										display: "flex",
-										marginTop: "10px",
-										width: 250,
-										"& .MuiOutlinedInput-root": { width: "100%" },
-									}}
-									slotProps={{ inputLabel: { shrink: true } }}
-									onChange={(event) =>
+									onChange={(value) =>
 										setRecordingSchedule({
 											...recordingSchedule,
-											daily_time: event.target.value,
+											daily_time: value,
 										})
 									}
 								/>

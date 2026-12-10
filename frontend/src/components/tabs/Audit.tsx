@@ -142,6 +142,7 @@ export default function Audit() {
 				>
 					<DatePicker
 						label="От"
+						format="DD.MM.YYYY"
 						value={dateFrom}
 						onChange={(newValue) => setDateFrom(newValue)}
 						slotProps={{ textField: datePickerTextFieldProps }}
@@ -149,6 +150,7 @@ export default function Audit() {
 
 					<DatePicker
 						label="До"
+						format="DD.MM.YYYY"
 						value={dateTo}
 						onChange={(newValue) => setDateTo(newValue)}
 						slotProps={{ textField: datePickerTextFieldProps }}
@@ -177,7 +179,15 @@ export default function Audit() {
 					{logs.map((log) => (
 						<tr key={log.id}>
 							<td style={cellStyle}>
-								{new Date(log.created_at).toLocaleString()}
+								{new Date(log.created_at).toLocaleString("ru-RU", {
+									day: "2-digit",
+									month: "2-digit",
+									year: "numeric",
+									hour: "2-digit",
+									minute: "2-digit",
+									second: "2-digit",
+									hour12: false,
+								})}
 							</td>
 							<td style={cellStyle}>{log.userId ?? "-"}</td>
 							<td style={cellStyle}>
