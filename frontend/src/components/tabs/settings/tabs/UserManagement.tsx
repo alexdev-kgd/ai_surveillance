@@ -334,9 +334,20 @@ export const UserManagement = () => {
 						))}
 					</TextField>
 					{addError && <div role="alert">{addError}</div>}
-					<Button type="submit" variant="contained" disabled={adding}>
+					<button
+						type="submit"
+						style={{
+							padding: "8px 16px",
+							backgroundColor: "#007bff",
+							color: "white",
+							border: "none",
+							borderRadius: 4,
+							cursor: "pointer",
+						}}
+						disabled={adding}
+					>
 						Добавить пользователя
-					</Button>
+					</button>
 				</Stack>
 			</form>
 		</>

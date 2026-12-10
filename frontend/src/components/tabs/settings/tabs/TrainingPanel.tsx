@@ -518,11 +518,16 @@ export const TrainingPanel = () => {
 				sx={{
 					border: "1px solid #ddd",
 					borderRadius: "6px !important",
-					marginBottom: "20px",
+					margin: 0,
 					"&:before": { display: "none" },
 				}}
 			>
-				<AccordionSummary expandIcon={<ExpandMoreIcon />}>
+				<AccordionSummary
+					style={{
+						margin: 0,
+					}}
+					expandIcon={<ExpandMoreIcon />}
+				>
 					Расширенные параметры
 				</AccordionSummary>
 				<AccordionDetails>

@@ -209,6 +209,14 @@ export const RecordingSettings = () => {
 					settings.max_clip_duration_seconds < 1 ||
 					settings.max_clip_duration_seconds > 86400
 				}
+				style={{
+					padding: "8px 16px",
+					backgroundColor: "#007bff",
+					color: "white",
+					border: "none",
+					borderRadius: 4,
+					cursor: "pointer",
+				}}
 				onClick={save}
 			>
 				{saving ? "Сохранение..." : "Сохранить"}

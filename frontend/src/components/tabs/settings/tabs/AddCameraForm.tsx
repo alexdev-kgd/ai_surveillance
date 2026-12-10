@@ -51,9 +51,19 @@ export default function AddCameraForm({ onAdded }: Props) {
 				placeholder="rtsp://user:pass@ip:554/stream"
 			/>
 
-			<Button variant="contained" onClick={submit}>
+			<button
+				onClick={submit}
+				style={{
+					padding: "8px 16px",
+					backgroundColor: "#007bff",
+					color: "white",
+					border: "none",
+					borderRadius: 4,
+					cursor: "pointer",
+				}}
+			>
 				Добавить камеру
-			</Button>
+			</button>
 		</Stack>
 	);
 }
